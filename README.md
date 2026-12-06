@@ -5,6 +5,8 @@
 > 수치 하나를 바꾸면 연쇄를 추적한다.
 
 - 라이브 사이트: <https://korea-records-paper-v20.archives.ai.kr/>
+- 언어: 상단 **KO / EN** 토글 — 선택은 `?lang=`·`localStorage`로 유지되고, 영문 화면은 UI·수치표·안내·패키지 파일명까지 바뀝니다
+- 자료: **통합 자료 패키지(.zip)** — `00-안내.txt` + 논문 요약 `.doc` + 정본 수치 15항·투고 부속·저장소 구성 CSV, 브라우저 안에서 생성(store, UTF-8) · 외부 전송 0B
 - 논문: *An AI-based Systematic Methodology for Discovering and Semantically Extracting Korea-related Records from Foreign Archives*
 - 재현 저장소: `repo/` — `korea-records-keywords v1.0.0` (표준 라이브러리만, 의존성 0)
 - 자동 검증: `python repo/scripts/verify_counts.py` → **15 PASS / 0 FAIL** (2026-12-06 확인)
