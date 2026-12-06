@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this keyword framework, please cite the paper below."
+title: "Korea-Records Discovery Keywords"
+authors:
+  - family-names: "Song"
+    given-names: "Chang-Gi"
+    affiliation: "National Archives of Korea, Records Management Education Center"
+    email: "[contact redacted]"
+version: "1.0.0"
+date-released: "2026-07-02"
+license: MIT
+preferred-citation:
+  type: article
+  title: "An AI-based Systematic Methodology for Discovering and Semantically Extracting Korea-related Records from Foreign Archives"
+  authors:
+    - family-names: "Song"
+      given-names: "Chang-Gi"
+  year: 2026
+  notes: "Under review. DOI to be updated upon publication."
