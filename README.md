@@ -9,7 +9,7 @@
 - 자료: **통합 자료 패키지(.zip)** — `00-안내.txt` + 논문 요약 `.doc` + 정본 수치 15항·투고 부속·저장소 구성 CSV, 브라우저 안에서 생성(store, UTF-8) · 외부 전송 0B
 - 논문: *An AI-based Systematic Methodology for Discovering and Semantically Extracting Korea-related Records from Foreign Archives*
 - 재현 저장소: `repo/` — `korea-records-keywords v1.0.0` (표준 라이브러리만, 의존성 0)
-- 자동 검증: `python repo/scripts/verify_counts.py` → **15 PASS / 0 FAIL** (2026-12-06 확인)
+- 자동 검증: `./verify.sh` — 정본 수치 15항 + TNA 1,222/1,210 + 패키지 임포트 + 구수치 스캔 (2026-12-07 재확인, 15 PASS / 0 FAIL)
 
 ## 정본 수치
 
@@ -40,7 +40,9 @@ AM 승격률 93.0% (199/214) ↔ 감사 정확도 93.3% (28/30) — 두 층위, 
 |---|---|
 | `docs/index.html` | 전시형 안내 페이지 (GitHub Pages) |
 | `docs/paper/` | 논문 DOCX + 투고 부속 7종 (Title Page·Cover Letter·Highlights·Graphical Abstract·References·Reproducibility·Response Letter) |
-| `repo/` | 공개 재현 저장소 `korea-records-keywords v1.0.0` |
+| `repo/` | 공개 재현 저장소 `korea-records-keywords v1.0.0` (`.zenodo.json` 포함) |
+| `verify.sh` | 재현성 검증 4단계를 한 번에 (정본 수치·생성기·임포트·구수치 스캔) |
+| `ci/github-actions-verify.yml` | 이 저장소 루트용 GitHub Actions 정의 — `.github/workflows/`로 복사하면 push마다 돕니다 |
 | `workspace/CLAUDE.md` | 프로젝트 헌법 — 정본 수치·확정 사실 12·절대 규칙 6 |
 | `workspace/.claude/commands/` | `/verify` · `/sync-check` · `/release` |
 | `workspace/scripts/stale_scan.py` | 구수치·구표기 잔존 스캐너 (패턴 15종) |
@@ -61,10 +63,16 @@ AM 승격률 93.0% (199/214) ↔ 감사 정확도 93.3% (28/30) — 두 층위, 
 ## 검증 방법
 
 ```bash
+./verify.sh                                                   # 4단계 한 번에 (권장)
 python repo/scripts/verify_counts.py                          # 정본 수치 15항
 python repo/keywords/keywords_tna.py                          # TNA 1,222 / 고유 1,210
-python workspace/scripts/stale_scan.py docs/paper/*.docx       # 구수치 잔존 스캔
+python workspace/scripts/stale_scan.py docs/paper/*.docx       # 구수치 잔존 스캔 (python-docx 필요)
 ```
+
+- `repo/`는 표준 라이브러리만 씁니다. `stale_scan.py`만 `.docx`를 읽어 `python-docx`가 필요합니다
+  (`pip install -r workspace/requirements-dev.txt`).
+- 검증 이력: 2026-12-06 15 PASS / 0 FAIL → 2026-12-07 `./verify.sh`로 재현 (15 PASS / 0 FAIL,
+  구수치 스캔 2건은 연도 `1850–1990`·단계 수치 `89`로 문맥 확인된 오탑).
 
 ## 아직 사람이 정해야 하는 것
 

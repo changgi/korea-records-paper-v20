@@ -4,7 +4,7 @@
 > **"An AI-based Systematic Methodology for Discovering and Semantically Extracting Korea-related Records from Foreign Archives"**
 > (National Archives of Korea, Records Management Education Center)
 
-[![Verify Counts](https://img.shields.io/badge/verify__counts-15%2F15%20PASS-brightgreen)]()
+[![Verify Counts](https://img.shields.io/badge/verify__counts-15%2F15%20PASS-brightgreen)](scripts/verify_counts.py)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)]()
 
@@ -41,10 +41,10 @@ Archives (TNA).
 ## 빠른 시작 (Quick Start)
 
 ```bash
-git clone https://github.com/<YOUR-ID>/korea-records-keywords.git
-cd korea-records-keywords
+git clone https://github.com/changgi/korea-records-paper-v20.git
+cd korea-records-paper-v20/repo
 
-# 논문 수치 재현 검증 — 14/14 PASS 확인
+# 논문 수치 재현 검증 — 15/15 PASS 확인
 python scripts/verify_counts.py
 
 # TNA 쿼리 1,222건 생성 (레이어별 분포 출력)
@@ -95,7 +95,7 @@ TNA Discovery 대조)을 통과한 정본과 일치하며, `scripts/verify_count
 
 ## 인용 (Citation)
 
-`CITATION.cff` 참조. 논문 게재 확정 후 DOI가 갱신됩니다.
+`CITATION.cff` 참조. 논문 게재 확정 후 DOI가 갱신됩니다. Zenodo 릴리스용 메타데이터는 `.zenodo.json`에 있습니다.
 
 ## License
 

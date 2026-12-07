@@ -1,0 +1,33 @@
+{
+  "title": "Korea-Records Discovery Keywords — foreign-archive keyword framework (paper v20 companion)",
+  "description": "<p>Static, dependency-free keyword framework (44 groups, 1,943 entries) described in <em>An AI-based Systematic Methodology for Discovering and Semantically Extracting Korea-related Records from Foreign Archives</em> (paper v20). Companion code for Section 3 and Appendix B: 22 common groups, 8 NARA groups with 28 Record Group mappings, and 14 TNA strategy layers with a reference query generator (1,222 queries at adjacency radius 15).</p><p><code>scripts/verify_counts.py</code> re-derives all 15 canonical figures from the code (15 PASS / 0 FAIL). Data files (validation_43.json, EXTRACTION_LOG) are not included; see <code>data/README.md</code>.</p>",
+  "creators": [
+    {
+      "name": "Song, Chang-Gi",
+      "affiliation": "National Archives of Korea, Records Management Education Center"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "publication_date": "2026-07-02",
+  "language": "eng",
+  "keywords": [
+    "archival appraisal",
+    "archival discovery",
+    "Korea-related records",
+    "NARA",
+    "The National Archives (UK)",
+    "keyword framework",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/changgi/korea-records-paper-v20",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Under review. DOI to be added to the paper's Data Availability Statement, Reproducibility Package and CITATION.cff after release."
+}

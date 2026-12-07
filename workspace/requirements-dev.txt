@@ -1,0 +1,6 @@
+# 워크스페이스 도구용 의존성 (repo/ 재현 저장소는 의존성 0)
+#
+#   pip install -r workspace/requirements-dev.txt
+#
+# stale_scan.py 가 docs/paper/*.docx 를 읽을 때만 필요하다.
+python-docx>=1.1

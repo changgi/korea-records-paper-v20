@@ -118,6 +118,9 @@ th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vert
 th{font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03);white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td.num{font-family:var(--mono);color:#fff;white-space:nowrap}
+td.num a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(227,182,114,.45);padding-bottom:1px}
+td.num a:hover{border-bottom-color:#e3b672}
+td.num a:focus-visible{outline:2px solid #e3b672;outline-offset:2px;border-radius:3px}
 td .ok{color:#8ee3c0;font-family:var(--mono)}
 td .no{color:#f0a08a;font-family:var(--mono)}
 
@@ -361,7 +364,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
     <div class="split">
       <div>
         <p data-i18n-html="s4.p1"><code>korea-records-keywords v1.0.0</code>은 논문의 방법을 그대로 돌려 볼 수 있게 만든 공개 저장소입니다. 외부 라이브러리를 쓰지 않아, 파이썬만 있으면 어디서든 검증이 돌아갑니다.</p>
-        <p data-i18n="s4.p2">CI는 push마다 같은 검증을 다시 돌립니다. Zenodo 연동 메타데이터와 인용 파일이 들어 있어, 릴리스하면 DOI가 붙습니다.</p>
+        <p data-i18n="s4.p2">CI 정의가 함께 들어 있어 같은 검증을 push마다 다시 돌릴 수 있고, 로컬에서는 <code>./verify.sh</code> 한 번으로 15항·생성기·임포트를 확인합니다. Zenodo 연동 메타데이터(<code>.zenodo.json</code>)와 인용 파일이 들어 있어, 릴리스하면 DOI가 붙습니다.</p>
       </div>
       <div class="tw" style="padding:18px">
         <div class="tree" data-i18n="s4.tree">repo/
@@ -372,7 +375,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 ├── scripts/
 │   └── verify_counts.py     # 정본 수치 15항
 ├── .github/workflows/
-│   └── verify.yml           # push마다 재검증
+│   └── verify.yml           # 단독 저장소 공개 시 push마다 재검증
 ├── .zenodo.json · CITATION.cff
 └── README.md · LICENSE · CHANGELOG.md</div>
       </div>
@@ -387,14 +390,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
       <table>
         <thead><tr><th data-i18n="s5.th1">파일</th><th data-i18n="s5.th2">내용</th><th data-i18n="s5.th3">상태</th></tr></thead>
         <tbody>
-          <tr><td class="num">논문_v20_키워드전수공개.docx</td><td data-i18n="p1">본문 103쪽 · 부록 B 키워드 전수</td><td><span class="ok">v20</span></td></tr>
-          <tr><td class="num">Title_Page.docx</td><td data-i18n="p2">제목·저자·소속·ORCID 자리</td><td><span class="ok" data-i18n="st.sync">동기화</span></td></tr>
-          <tr><td class="num">Cover_Letter.docx</td><td data-i18n="p3">대상 저널·편집장 기입 자리</td><td><span class="ok" data-i18n="st.sync">동기화</span></td></tr>
-          <tr><td class="num">Highlights.docx</td><td data-i18n="p4">핵심 기여 요약</td><td><span class="ok" data-i18n="st.sync">동기화</span></td></tr>
-          <tr><td class="num">Graphical_Abstract.png</td><td data-i18n="p5">그래픽 초록</td><td><span class="ok" data-i18n="st.ocr">OCR 판정</span></td></tr>
-          <tr><td class="num">References_ACM_Format.docx</td><td data-i18n="p6">참고문헌 49+15건 · 가공 인용 삭제</td><td><span class="ok" data-i18n="st.reorder">재정렬</span></td></tr>
-          <tr><td class="num">Reproducibility_Package.docx</td><td data-i18n="p7">2단계 저장소 구조</td><td><span class="ok" data-i18n="st.reflect">반영</span></td></tr>
-          <tr><td class="num">Response_Letter_Template.docx</td><td data-i18n="p8">심사평 대응 골격</td><td><span class="ok" data-i18n="st.ready">준비</span></td></tr>
+          <tr><td class="num"><a href="paper/논문_v20_키워드전수공개.docx" download>논문_v20_키워드전수공개.docx</a></td><td data-i18n="p1">본문 103쪽 · 부록 B 키워드 전수</td><td><span class="ok">v20</span></td></tr>
+          <tr><td class="num"><a href="paper/Title_Page.docx" download>Title_Page.docx</a></td><td data-i18n="p2">제목·저자·소속·ORCID 자리</td><td><span class="ok" data-i18n="st.sync">동기화</span></td></tr>
+          <tr><td class="num"><a href="paper/Cover_Letter.docx" download>Cover_Letter.docx</a></td><td data-i18n="p3">대상 저널·편집장 기입 자리</td><td><span class="ok" data-i18n="st.sync">동기화</span></td></tr>
+          <tr><td class="num"><a href="paper/Highlights.docx" download>Highlights.docx</a></td><td data-i18n="p4">핵심 기여 요약</td><td><span class="ok" data-i18n="st.sync">동기화</span></td></tr>
+          <tr><td class="num"><a href="paper/Graphical_Abstract.png" download>Graphical_Abstract.png</a></td><td data-i18n="p5">그래픽 초록</td><td><span class="ok" data-i18n="st.ocr">OCR 판정</span></td></tr>
+          <tr><td class="num"><a href="paper/References_ACM_Format.docx" download>References_ACM_Format.docx</a></td><td data-i18n="p6">참고문헌 49+15건 · 가공 인용 삭제</td><td><span class="ok" data-i18n="st.reorder">재정렬</span></td></tr>
+          <tr><td class="num"><a href="paper/Reproducibility_Package.docx" download>Reproducibility_Package.docx</a></td><td data-i18n="p7">2단계 저장소 구조</td><td><span class="ok" data-i18n="st.reflect">반영</span></td></tr>
+          <tr><td class="num"><a href="paper/Response_Letter_Template.docx" download>Response_Letter_Template.docx</a></td><td data-i18n="p8">심사평 대응 골격</td><td><span class="ok" data-i18n="st.ready">준비</span></td></tr>
           <tr><td class="num">korea-records-keywords_v1.0.0.zip</td><td data-i18n="p9">재현 저장소 (22파일)</td><td><span class="ok">15/15</span></td></tr>
         </tbody>
       </table>
@@ -408,7 +411,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
     <div class="sec-head"><span class="sec-no">06</span><h2 data-i18n="pkg.h">심사·검토용 자료를 한 번에</h2><p data-i18n="pkg.sub">파일이 이 브라우저 안에서 만들어지고, 밖으로 나가지 않습니다</p></div>
     <div class="split">
       <div>
-        <p data-i18n="pkg.lead">안내문·논문 요약(Word에서 열리는 .doc)·정본 수치 15항·투고 부속 9종·저장소 구성을 ZIP 하나로 묶었습니다. 압축은 하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.</p>
+        <p data-i18n="pkg.lead">안내문·논문 요약(Word에서 열리는 .doc)·정본 수치 15항·투고 패키지 9종(논문 1·부속 7·재현 저장소 1)·저장소 구성을 ZIP 하나로 묶었습니다. 압축은 하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.</p>
         <div class="pkgbar">
           <button class="btn pri" type="button" data-pkg><span aria-hidden="true">🗜️</span> <span data-i18n="pkg.btn">통합 자료 패키지 내려받기 (.zip)</span></button>
           <p class="pkg-hint" data-pkg-hint>파일 5종 · ZIP·CRC 자기검사 후 저장 · 외부 전송 0B</p>
@@ -420,7 +423,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
           <li><span><b data-i18n="pfn1">00-안내.txt</b><span class="pd" data-i18n="pf1">수록 범위, 읽는 법, 수치의 출처</span></span><span class="sz">TXT</span></li>
           <li><span><b data-i18n="pfn2">01-논문-요약.doc</b><span class="pd" data-i18n="pf2">기여·방법·수치·한계 — Word·한글에서 열림</span></span><span class="sz">DOC</span></li>
           <li><span><b data-i18n="pfn3">02-정본수치-15항.csv</b><span class="pd" data-i18n="pf3">코드가 다시 센 15항과 기대값</span></span><span class="sz">CSV</span></li>
-          <li><span><b data-i18n="pfn4">03-투고-부속-9종.csv</b><span class="pd" data-i18n="pf4">파일·내용·상태</span></span><span class="sz">CSV</span></li>
+          <li><span><b data-i18n="pfn4">03-투고-패키지-9종.csv</b><span class="pd" data-i18n="pf4">파일·내용·상태</span></span><span class="sz">CSV</span></li>
           <li><span><b data-i18n="pfn5">04-저장소-구성.csv</b><span class="pd" data-i18n="pf5">모듈·스크립트·워크플로 역할</span></span><span class="sz">CSV</span></li>
         </ul>
       </div>
@@ -539,8 +542,8 @@ window.I18N_DATA = {
     "s4.h": "재현 저장소",
     "s4.sub": "표준 라이브러리만 · 의존성 0",
     "s4.p1": "<code>korea-records-keywords v1.0.0</code>은 논문의 방법을 그대로 돌려 볼 수 있게 만든 공개 저장소입니다. 외부 라이브러리를 쓰지 않아, 파이썬만 있으면 어디서든 검증이 돌아갑니다.",
-    "s4.p2": "CI는 push마다 같은 검증을 다시 돌립니다. Zenodo 연동 메타데이터와 인용 파일이 들어 있어, 릴리스하면 DOI가 붙습니다.",
-    "s4.tree": "repo/\n├── keywords/            # 3모듈 · 생성기\n│   ├── keywords_common.py   # 공통 22그룹\n│   ├── keywords_nara.py     # NARA 8그룹 · RG 28\n│   └── keywords_tna.py      # TNA 14레이어 1,222\n├── scripts/\n│   └── verify_counts.py     # 정본 수치 15항\n├── .github/workflows/\n│   └── verify.yml           # push마다 재검증\n├── .zenodo.json · CITATION.cff\n└── README.md · LICENSE · CHANGELOG.md",
+    "s4.p2": "CI 정의가 함께 들어 있어 같은 검증을 push마다 다시 돌릴 수 있고, 로컬에서는 <code>./verify.sh</code> 한 번으로 15항·생성기·임포트를 확인합니다. Zenodo 연동 메타데이터(<code>.zenodo.json</code>)와 인용 파일이 들어 있어, 릴리스하면 DOI가 붙습니다.",
+    "s4.tree": "repo/\n├── keywords/            # 3모듈 · 생성기\n│   ├── keywords_common.py   # 공통 22그룹\n│   ├── keywords_nara.py     # NARA 8그룹 · RG 28\n│   └── keywords_tna.py      # TNA 14레이어 1,222\n├── scripts/\n│   └── verify_counts.py     # 정본 수치 15항\n├── .github/workflows/\n│   └── verify.yml           # 단독 저장소 공개 시 push마다 재검증\n├── .zenodo.json · CITATION.cff\n└── README.md · LICENSE · CHANGELOG.md",
     "s5.h": "투고 패키지",
     "s5.sub": "논문 1 + 부속 7 + 재현 저장소 1",
     "s5.th1": "파일",
@@ -563,13 +566,13 @@ window.I18N_DATA = {
     "s5.note": "<strong>아직 사람이 정해야 하는 것</strong> — ORCID와 DOI는 개인·발급 사안이라 비워 두었습니다. NARA 사진 1건(<code>80-G-668791</code>)은 시리즈·유사 사진 정합까지만 확인되고 개별 번호가 미확정입니다. 이 페이지는 확인된 것과 아닌 것을 섞지 않습니다.",
     "pkg.h": "심사·검토용 자료를 한 번에",
     "pkg.sub": "파일이 이 브라우저 안에서 만들어지고, 밖으로 나가지 않습니다",
-    "pkg.lead": "안내문·논문 요약(Word에서 열리는 .doc)·정본 수치 15항·투고 부속 9종·저장소 구성을 ZIP 하나로 묶었습니다. 압축은 하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.",
+    "pkg.lead": "안내문·논문 요약(Word에서 열리는 .doc)·정본 수치 15항·투고 패키지 9종(논문 1·부속 7·재현 저장소 1)·저장소 구성을 ZIP 하나로 묶었습니다. 압축은 하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.",
     "pkg.btn": "통합 자료 패키지 내려받기 (.zip)",
     "pkg.note": "논문 원본(docx)과 부속 7종은 위 05번 구역에서 지금처럼 개별로 내려받습니다. 이 패키지는 심사·검토용 요약과 색인이라 원본과 겹치지 않으며, 수치는 verify_counts.py가 실제로 센 값입니다.",
     "pfn1": "00-안내.txt",
     "pfn2": "01-논문-요약.doc",
     "pfn3": "02-정본수치-15항.csv",
-    "pfn4": "03-투고-부속-9종.csv",
+    "pfn4": "03-투고-패키지-9종.csv",
     "pfn5": "04-저장소-구성.csv",
     "pf1": "수록 범위, 읽는 법, 수치의 출처",
     "pf2": "기여·방법·수치·한계 — Word·한글에서 열림",
@@ -673,8 +676,8 @@ window.I18N_DATA = {
     "s4.h": "Reproducibility repository",
     "s4.sub": "Standard library only · zero dependencies",
     "s4.p1": "<code>korea-records-keywords v1.0.0</code> is a public repository built so the paper's method can be run as it was written. It uses no external libraries: with Python present, verification runs anywhere.",
-    "s4.p2": "CI re-runs the same verification on every push. Zenodo metadata and a citation file are included, so a release gets a DOI.",
-    "s4.tree": "repo/\n├── keywords/            # 3 modules · generators\n│   ├── keywords_common.py   # 22 common groups\n│   ├── keywords_nara.py     # 8 NARA groups · 28 RG\n│   └── keywords_tna.py      # 14 TNA layers, 1,222\n├── scripts/\n│   └── verify_counts.py     # 15 canonical figures\n├── .github/workflows/\n│   └── verify.yml           # re-verify on every push\n├── .zenodo.json · CITATION.cff\n└── README.md · LICENSE · CHANGELOG.md",
+    "s4.p2": "The CI definition ships with the repository, so the same checks can re-run on every push, and locally one command — <code>./verify.sh</code> — covers the 15 figures, the generator and the import smoke test. Zenodo metadata (<code>.zenodo.json</code>) and a citation file are included, so a release gets a DOI.",
+    "s4.tree": "repo/\n├── keywords/            # 3 modules · generators\n│   ├── keywords_common.py   # 22 common groups\n│   ├── keywords_nara.py     # 8 NARA groups · 28 RG\n│   └── keywords_tna.py      # 14 TNA layers, 1,222\n├── scripts/\n│   └── verify_counts.py     # 15 canonical figures\n├── .github/workflows/\n│   └── verify.yml           # re-verifies on every push once published standalone\n├── .zenodo.json · CITATION.cff\n└── README.md · LICENSE · CHANGELOG.md",
     "s5.h": "Submission package",
     "s5.sub": "One paper + seven attachments + one reproducibility repository",
     "s5.th1": "File",
@@ -697,7 +700,7 @@ window.I18N_DATA = {
     "s5.note": "<strong>Still for a person to decide</strong> — ORCID and DOI are personal and issuing matters, so they are left blank. One NARA photograph (<code>80-G-668791</code>) is confirmed only at the level of series and similar images; its individual number is unsettled. This page does not mix what is confirmed with what is not.",
     "pkg.h": "Everything a reviewer needs, in one download",
     "pkg.sub": "The file is assembled inside this browser and never leaves it",
-    "pkg.lead": "A readme, a paper summary (.doc that opens in Word), the 15 canonical figures, the nine submission files and the repository layout, packed into one ZIP. Nothing is compressed (store), so any archiver opens it, and names are written in UTF-8 so Korean filenames survive.",
+    "pkg.lead": "A readme, a paper summary (.doc that opens in Word), the 15 canonical figures, the nine submission package files (paper + seven attachments + reproducibility repository) and the repository layout, packed into one ZIP. Nothing is compressed (store), so any archiver opens it, and names are written in UTF-8 so Korean filenames survive.",
     "pkg.btn": "Download the integrated package (.zip)",
     "pkg.note": "The paper itself (docx) and the seven attachments are still downloaded one by one in section 05 above. This package is the reviewer's summary and index, so it does not duplicate them — and its figures are the ones verify_counts.py actually counted.",
     "pfn1": "00-README.txt",
@@ -730,7 +733,7 @@ window.PKG_FILES = function (lang) {
         sub: '03-submission-files.csv', repo: '04-repository-layout.csv',
         zip: 'KOREA-RECORDS-PAPER-V20_review-package_20261206.zip' }
     : { readme: '00-안내.txt', doc: '01-논문-요약.doc', canon: '02-정본수치-15항.csv',
-        sub: '03-투고-부속-9종.csv', repo: '04-저장소-구성.csv',
+        sub: '03-투고-패키지-9종.csv', repo: '04-저장소-구성.csv',
         zip: 'KOREA-RECORDS-PAPER-V20_심사자료패키지_20261206.zip' };
 
   /* 15항 — repo/scripts/verify_counts.py 실측(2026-12-06, 15 PASS / 0 FAIL) */
@@ -822,7 +825,7 @@ window.PKG_FILES = function (lang) {
     '  00-README.txt .................. this file',
     '  01-paper-summary.doc ........... contribution, method, figures, limits (opens in Word / Hangul)',
     '  02-canonical-figures.csv ....... the 15 items verify_counts.py recounts, measured vs expected',
-    '  03-submission-files.csv ........ the paper and its nine submission files, with state',
+    '  03-submission-files.csv ........ the paper and its nine submission package files, with state',
     '  04-repository-layout.csv ....... the role of each module, script and workflow',
     '',
     'HOW TO READ',
@@ -853,7 +856,7 @@ window.PKG_FILES = function (lang) {
     '  00-안내.txt .................... 이 파일',
     '  01-논문-요약.doc ............... 기여·방법·수치·한계 (Word·한글에서 열림)',
     '  02-정본수치-15항.csv ........... verify_counts.py가 다시 센 15항 — 실측과 기대값',
-    '  03-투고-부속-9종.csv ........... 논문과 투고 부속 9종의 상태',
+    '  03-투고-패키지-9종.csv ......... 논문과 투고 패키지 9종의 상태',
     '  04-저장소-구성.csv ............. 모듈·스크립트·워크플로의 역할',
     '',
     '읽는 법',

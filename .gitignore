@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# 데이터 원본 — 운영 JSON·추출 로그는 기본 비공개
+# (공개 결정 시 아래 두 줄을 지우고 파일을 넣으면 됩니다. repo/data/README.md 참조)
+validation_43.json
+EXTRACTION_LOG/
+*.log
