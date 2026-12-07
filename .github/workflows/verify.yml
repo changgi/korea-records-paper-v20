@@ -1,0 +1,38 @@
+# GitHub Actions 정의 — 이 저장소 루트용
+#
+# 사용법:  mkdir -p .github/workflows && cp ci/github-actions-verify.yml .github/workflows/verify.yml
+#          (워크플로 파일을 저장소에 올릴 권한이 있는 계정에서 커밋하면 push마다 돕니다)
+#
+# 같은 검증을 로컬에서 한 번에 돌리려면:  ./verify.sh
+# repo/.github/workflows/verify.yml 은 repo/ 를 단독 저장소(korea-records-keywords)로
+# 공개할 때 쓰는 사본이다. 명령에서 repo/ 접두사만 다르다.
+name: Verify Counts
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Reproduce paper counts (Appendix B-4, 15 checks)
+        run: python repo/scripts/verify_counts.py
+      - name: Generate TNA queries (1,222 expected)
+        run: python repo/keywords/keywords_tna.py
+      - name: Package import smoke test
+        run: python -c "import sys; sys.path.insert(0,'repo'); import keywords; assert sum(len(q) for _,_,q in keywords.generate_tna_queries()) == 1222; print('OK')"
+      - name: Doc consistency (site i18n · attachment links · repo file count)
+        run: python workspace/scripts/check_docs.py
+      - name: Stale-number scan (docs)
+        run: |
+          python -m pip install -r workspace/requirements-dev.txt
+          python workspace/scripts/stale_scan.py docs/paper/*.docx | grep -v '무결' || true
