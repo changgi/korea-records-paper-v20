@@ -9,7 +9,7 @@
 - 자료: **통합 자료 패키지(.zip)** — `00-안내.txt` + 논문 요약 `.doc` + 정본 수치 15항·투고 부속·저장소 구성 CSV, 브라우저 안에서 생성(store, UTF-8) · 외부 전송 0B
 - 논문: *An AI-based Systematic Methodology for Discovering and Semantically Extracting Korea-related Records from Foreign Archives*
 - 재현 저장소: `repo/` — `korea-records-keywords v1.0.0` (표준 라이브러리만, 의존성 0)
-- 자동 검증: `./verify.sh` — 정본 수치 15항 + TNA 1,222/1,210 + 패키지 임포트 + 구수치 스캔 (2026-12-07 재확인, 15 PASS / 0 FAIL)
+- 자동 검증: `./verify.sh` — 정본 수치 15항 + TNA 1,222/1,210 + 패키지 임포트 + 구수치 스캔 + 문서 정합성 (2026-12-07 재확인, 15 PASS / 0 FAIL)
 
 ## 정본 수치
 
@@ -41,11 +41,12 @@ AM 승격률 93.0% (199/214) ↔ 감사 정확도 93.3% (28/30) — 두 층위, 
 | `docs/index.html` | 전시형 안내 페이지 (GitHub Pages) |
 | `docs/paper/` | 논문 DOCX + 투고 부속 7종 (Title Page·Cover Letter·Highlights·Graphical Abstract·References·Reproducibility·Response Letter) |
 | `repo/` | 공개 재현 저장소 `korea-records-keywords v1.0.0` (`.zenodo.json` 포함) |
-| `verify.sh` | 재현성 검증 4단계를 한 번에 (정본 수치·생성기·임포트·구수치 스캔) |
+| `verify.sh` | 재현성 검증 5단계를 한 번에 (정본 수치·생성기·임포트·구수치 스캔·문서 정합성) |
 | `ci/github-actions-verify.yml` | 이 저장소 루트용 GitHub Actions 정의 — `.github/workflows/`로 복사하면 push마다 돕니다 |
 | `workspace/CLAUDE.md` | 프로젝트 헌법 — 정본 수치·확정 사실 12·절대 규칙 6 |
 | `workspace/.claude/commands/` | `/verify` · `/sync-check` · `/release` |
 | `workspace/scripts/stale_scan.py` | 구수치·구표기 잔존 스캐너 (패턴 15종) |
+| `workspace/scripts/check_docs.py` | 사이트·재현 저장소 문서 정합성 (KO/EN 키·부속 링크·파일 수·검증 표기) |
 | `workspace/docs/` | 변경안내(전체 검증 이력 15섹션) · 투고 체크리스트 · 학술지별 변환가이드 · 세션 인수인계 |
 
 ## 열두 번의 보완
@@ -66,6 +67,7 @@ AM 승격률 93.0% (199/214) ↔ 감사 정확도 93.3% (28/30) — 두 층위, 
 ./verify.sh                                                   # 4단계 한 번에 (권장)
 python repo/scripts/verify_counts.py                          # 정본 수치 15항
 python repo/keywords/keywords_tna.py                          # TNA 1,222 / 고유 1,210
+python workspace/scripts/check_docs.py                       # 사이트·재현 저장소 문서 정합성
 python workspace/scripts/stale_scan.py docs/paper/*.docx       # 구수치 잔존 스캔 (python-docx 필요)
 ```
 
