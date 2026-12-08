@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://korea-records-paper-v20.archives.ai.kr/sitemap.xml
