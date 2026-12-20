@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "updated": "2026-12-20",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-20).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b20\\d{2}\\.\\s?\\d{2}\\.\\s?\\d{2}\\b",
+    "\\b20\\d{2}년\\s?\\d{1,2}월",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "common-dedup",
+      "project": "korea-records-paper-v20",
+      "label": "공통 키워드 중복 제거 수 (keywords_common.COMMON_GROUPS)",
+      "value": "403",
+      "as_of": "2026-12-20",
+      "source": "README 「공통 22그룹: 등재 412 / 중복제거 403」 ↔ keywords_common.COMMON_GROUPS 소문자 중복 제거 = 403",
+      "stale": [
+        "370",
+        "405"
+      ],
+      "severity": "fail",
+      "why": "구 공통 수 370(docs/index.html 의 구수치 목록)과 README 계산도 첫 줄에 남아 있던 잔여 405 — 공통 403 과 맞지 않는 숫자다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import sys; sys.path.insert(0,'repo/keywords'); from keywords_common import COMMON_GROUPS; print(len({k.lower() for g in COMMON_GROUPS for k in g[4]}))\""
+      }
+    },
+    {
+      "id": "static-total",
+      "project": "korea-records-paper-v20",
+      "label": "정적 합계 403+136+63 (공통+NARA+RG 교차)",
+      "value": "602",
+      "as_of": "2026-12-20",
+      "source": "README 「공통 403 + NARA 136 + RG 63 = 602」 ↔ keywords_common·keywords_nara 실물 계수 = 602",
+      "stale": [
+        "628"
+      ],
+      "severity": "fail",
+      "why": "구 정적 합계 628(docs/index.html 의 구수치 목록)이 현재 주장으로 남으면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import sys; sys.path.insert(0,'repo/keywords'); from keywords_common import COMMON_GROUPS; from keywords_nara import NARA_GROUPS, ONLINE_PRIORITY, RG_MAP; c=len({k.lower() for g in COMMON_GROUPS for k in g[4]}); n=len({k.lower() for g in NARA_GROUPS for k in g[3]}|{k.lower() for k in ONLINE_PRIORITY}); print(c+n+sum(len(v[1]) for v in RG_MAP.values()))\""
+      }
+    },
+    {
+      "id": "grand-total",
+      "project": "korea-records-paper-v20",
+      "label": "총계 1,943 (정적 602 + TNA 1,222 + 학습분 119)",
+      "value": "1943",
+      "as_of": "2026-12-20",
+      "source": "README 「602 → 1,824 → +119 = 1,943 (44그룹)」 ↔ keywords_common·keywords_nara·keywords_tna.generate() 실물 합 + 119 = 1943",
+      "stale": [
+        "1,850"
+      ],
+      "severity": "fail",
+      "why": "구 총합 1,850(docs/index.html 의 구수치 목록)이 현재 주장으로 남으면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import sys; sys.path.insert(0,'repo/keywords'); from keywords_common import COMMON_GROUPS; from keywords_nara import NARA_GROUPS, ONLINE_PRIORITY, RG_MAP; from keywords_tna import generate; c=len({k.lower() for g in COMMON_GROUPS for k in g[4]}); n=len({k.lower() for g in NARA_GROUPS for k in g[3]}|{k.lower() for k in ONLINE_PRIORITY}); print(c+n+sum(len(v[1]) for v in RG_MAP.values())+sum(len(qs) for _,_,qs in generate())+119)\""
+      }
+    }
+  ]
+}

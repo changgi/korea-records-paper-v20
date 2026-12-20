@@ -29,7 +29,7 @@ AM 승격률 93.0% (199/214) ↔ 감사 정확도 93.3% (28/30) — 두 층위, 
 그래서 문서에 숫자를 적어 두는 대신, 생성기 코드에서 다시 세게 했습니다.
 
 ```
-405  ─┬─ 공통 403 + NARA 136 + RG 63 = 602
+      ─┬─ 공통 403 + NARA 136 + RG 63 = 602
       ├─ + TNA 1,222 = 1,824
       └─ + 학습분 119 = 1,943 (44그룹)
 ```
@@ -75,6 +75,13 @@ python workspace/scripts/stale_scan.py docs/paper/*.docx       # 구수치 잔�
   (`pip install -r workspace/requirements-dev.txt`).
 - 검증 이력: 2026-12-06 15 PASS / 0 FAIL → 2026-12-07 `./verify.sh`로 재현 (15 PASS / 0 FAIL,
   구수치 스캔 2건은 연도 `1850–1990`·단계 수치 `89`로 문맥 확인된 오탑).
+
+## 🚦 게이트 (자기시험 · 문서 수치)
+
+`.github/workflows/verify.yml` — push·PR `main` 마다 `verify.sh` 5단계 뒤에 게이트 두 단계를 더 돌립니다.
+
+- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: `bash verify.sh` 에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + TNA 인접 확장 반경 변경 · 투고 부속 파일 삭제 · `repo/` 파일 수 드리프트 3)
+- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: README 의 공통 키워드 중복 제거 **403** · 정적 합계 **602** · 총계 **1,943**을 생성기 코드 실물과 대조
 
 ## 아직 사람이 정해야 하는 것
 

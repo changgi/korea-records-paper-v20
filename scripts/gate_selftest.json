@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — korea-records-paper-v20. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 게이트는 bash verify.sh — 정본 수치 15항(repo/scripts/verify_counts.py) · TNA 생성기 1,222 · 패키지 임포트 · 구수치 스캔 · 문서 정합성(workspace/scripts/check_docs.py: KO/EN i18n 키 · 투고 부속 링크 · 재현 저장소 파일 수 · 15 PASS 표기). 실측(2026-12-20): PASS.",
+  "root": "..",
+  "timeout": 180,
+  "cases": [
+    {
+      "id": "clean-verify-sh",
+      "why": "망가뜨리지 않은 상태에서 verify.sh 5단계(정본 수치 15항 · TNA 생성기 · 패키지 임포트 · 구수치 스캔 · 문서 정합성 6항)가 모두 초록인가",
+      "mutations": [],
+      "gate": "bash verify.sh",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "tna-adjacent-range-changed",
+      "why": "TNA 인접 확장 반경 ADJACENT_RANGE 를 15 → 14 로 바꾸면(생성 쿼리 수가 1,222 에서 달라지는 정본 수치 회귀) 게이트가 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "repo/keywords/keywords_tna.py",
+          "find": "ADJACENT_RANGE = 15",
+          "replace": "ADJACENT_RANGE = 14"
+        }
+      ],
+      "gate": "bash verify.sh",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "attachment-link-file-deleted",
+      "why": "사이트가 링크한 투고 부속 파일(docs/paper/Cover_Letter.docx)을 지우면(깨진 내려받기 링크 회귀) 문서 정합성 검사가 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "docs/paper/Cover_Letter.docx",
+          "delete": true
+        }
+      ],
+      "gate": "bash verify.sh",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "repo-file-count-drift",
+      "why": "재현 저장소 repo/ 에 파일을 하나 더 넣으면(사이트가 말하는 '재현 저장소 (14파일)' 표기와 실제가 어긋나는 드리프트) 문서 정합성 검사가 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "repo/extra_note.txt",
+          "write": "stray file for gate mutation test\n"
+        }
+      ],
+      "gate": "bash verify.sh",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
