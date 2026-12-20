@@ -36,3 +36,7 @@ jobs:
         run: |
           python -m pip install -r workspace/requirements-dev.txt
           python workspace/scripts/stale_scan.py docs/paper/*.docx | grep -v '무결' || true
+      - name: 게이트 자기시험 (결함 주입 — 실제로 멈추는가)
+        run: python3 scripts/gate_selftest.py
+      - name: 문서–코드 수치 동기화
+        run: python3 scripts/verify_doc_sync.py --gate
